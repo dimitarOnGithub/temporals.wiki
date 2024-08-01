@@ -2,7 +2,7 @@
 
 You can either import the classes themselves, if you know which one of the three you need, or use the `PeriodFactory` and let it provide you with the most suitable period for your needs.
 
-## Period Factory
+# Period Factory
 
 The `PeriodFactory` class allows you to automatically receive a Period object based on the start and end objects you've provided: 
 - `time` objects will return an instance of the `TimePeriod` class
@@ -63,7 +63,7 @@ DatetimePeriod(start=datetime.datetime(1900, 1, 1, 10, 0), end=datetime.datetime
 
 #### See <add url to PeriodFactory docs> for more information
 
-## Manual Period Definition 
+# Manual Period Definition 
 
 
  
