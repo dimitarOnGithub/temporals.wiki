@@ -21,4 +21,4 @@ pip install temporals
 #### [Date Period](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-DatePeriod)
 #### [DatetimePeriod](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-DatetimePeriod)
 #### [Duration](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-Duration)
-#### [Misc](https://github.com/dimitarOnGithub/temporals/wiki/Misc)
+### [Misc](https://github.com/dimitarOnGithub/temporals/wiki/Misc)
