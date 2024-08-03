@@ -82,7 +82,7 @@ Each variable holds various strings, each defined in a format as per the Python'
 
 If the `get_datetime` function fails to create a datetime object from the built-it methods, it will iterate over all collected patterns from these 3 lists and attempt to create an object via `datetime.strptime`.
 
-#### Overwriting Default Patterns
+### Overwriting Default Patterns
 
 You can directly overwrite the pre-defined patterns by referring to the variable and setting the new list of patterns. It's important that the variable remains a list, otherwise the `get_datetime` function might throw a TypeError.
 
