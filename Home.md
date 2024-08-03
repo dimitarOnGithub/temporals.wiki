@@ -11,3 +11,14 @@ You can install the package from the PIP:
 ```
 pip install temporals
 ```
+
+# Documentation
+
+### [Quickstart & Examples](https://github.com/dimitarOnGithub/temporals/wiki/Quickstart-&-Examples)
+### [Period Factory](https://github.com/dimitarOnGithub/temporals/wiki/Period-Factory)
+### API
+#### [TimePeriod](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-TimePeriod)
+#### [Date Period](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-DatePeriod)
+#### [DatetimePeriod](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-DatetimePeriod)
+#### [Duration](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-Duration)
+#### [Misc](https://github.com/dimitarOnGithub/temporals/wiki/Misc)
