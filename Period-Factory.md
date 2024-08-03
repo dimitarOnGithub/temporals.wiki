@@ -1,8 +1,6 @@
 The `PeriodFactory` provides you with a way to generate the most appropriate Period based not only on the `datetime` object provided, but also via a string via the `datetime.strptime` function.
 
-# Basic Usage
-
-## Direct Reflection Periods
+# Direct Reflection Periods
 
 The most basic way to use the Period Factory is to provide a `time`, `date` or `datetime` object from the `datetime` library and let the factory create the Period for you.
 
@@ -34,7 +32,7 @@ b = datetime(2024, 1, 2, 14, 0)
 c = PeriodFactory(a, b)  # DatetimePeriod(start=datetime.datetime(2024, 1, 1, 10, 0), end=datetime.datetime(2024, 1, 2, 14, 0))
 ```
 
-## Forcing DatetimePeriod Creation
+# Forcing DatetimePeriod Creation
 
 Additionally, you can set the `force_datetime` argument to `True` to ensure that the Period Factory always returns a `DatetimePeriod`.
 
@@ -60,11 +58,11 @@ b = date(2024, 2, 1)
 c = PeriodFactory(a, b, force_datetime=True)  # DatetimePeriod(start=datetime.datetime(2024, 1, 1, 0, 0), end=datetime.datetime(2024, 2, 1, 0, 0))
 ```
 
-## Automatic Discovery
+# Automatic Discovery
 
 Outside of an already defined `datetime` object, the Period Factory also accepts strings which in turn are being manipulated in an attempt to initialize them as `datetime`. The `get_datetime` function in the `utils` module performs a few iterations, both by referring to built-in `datetime` functions, as well as brute-forcing, over the string.
 
-### Built-in
+## Built-in
 
 Each string is tested via the following methods:
 
@@ -72,7 +70,7 @@ Each string is tested via the following methods:
 - for date, `utils._test_date` which in turn invokes the `date.fromisoformat`, as well as `date.fromordinal`;
 - for datetime, `utils._test_datetime`, which just like with date, invokes `datetime.fromisoformat` and `datetime.fromordinal`.
 
-### Pattern Brute Forcing
+## Pattern Brute Forcing
 
 The `utils` module also contains the following `list` variables:
 
