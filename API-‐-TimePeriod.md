@@ -6,7 +6,7 @@ The TimePeriod class is responsible for time periods within a 24-hour day
 ```python
 class TimePeriod(start: datetime.time, end: datetime.time)
 ```
-### Arguments:
+Arguments:
 - **start** - a `datetime.time` object
 - **end** - a `datetime.time` object
 
@@ -31,10 +31,10 @@ Membership test can be done with instances of this class, the `DatetimePeriod` c
 is_before(other: Union['TimePeriod', time]) -> bool
 ```
 
-### Arguments:
+Arguments:
 - **other** - an instance of either `TimePeriod` or `datetime.time`
 
-### Returns:
+Returns:
 - **boolean**
 
 Test if this period exists at an earlier point in time than the provided object. This check will evaluate as True in the following scenario:
@@ -51,10 +51,10 @@ Test if this period exists at an earlier point in time than the provided object.
 is_after(other: Union['TimePeriod', time]) -> bool
 ```
 
-### Arguments:
+Arguments:
 - **other** - an instance of either `TimePeriod` or `datetime.time`
 
-### Returns:
+Returns:
 - **boolean**
 
 Test if this period exists at a later point in time than the provided object. This check will evaluate as True in the following scenario:
@@ -71,10 +71,10 @@ Test if this period exists at a later point in time than the provided object. Th
 overlaps_with(other: Union['TimePeriod', 'DatetimePeriod']) -> bool
 ```
 
-### Arguments:
+Arguments:
 - **other** - an instance of either `TimePeriod` or `DatetimePeriod`
 
-### Returns:
+Returns:
 - **boolean**
 
 Test if this period overlaps with another period that has begun before this one. This check will evaluate as True in the following scenario:
@@ -92,10 +92,10 @@ The period that has begun first is considered the "main" period, even if it fini
 overlapped_by(other: Union['TimePeriod', 'DatetimePeriod']) -> bool
 ```
 
-### Arguments:
+Arguments:
 - **other** - an instance of either `TimePeriod` or `DatetimePeriod`
 
-### Returns:
+Returns:
 - **boolean**
 
 Test if this period is overlapped by the other period. This check will evaluate True in the following scenario:
@@ -113,10 +113,10 @@ Since this period has begun first, it is considered the "main" one, and all othe
 get_overlap(other: Union['TimePeriod', 'DatetimePeriod']) -> Union['TimePeriod', None]
 ```
 
-### Arguments:
+Arguments:
 - **other** - an instance of either `TimePeriod` or `DatetimePeriod`
 
-### Returns:
+Returns:
 - `TimePeriod` - if there's an overlap between the two periods
 - `None` - if the two periods do not overlap
 
@@ -135,10 +135,10 @@ As seen, the two periods overlap in the time between 1000 and 1200, Therefore, y
 get_disconnect(other: Union['TimePeriod', 'DatetimePeriod']) -> Union['TimePeriod', None]:
 ```
 
-### Arguments:
+Arguments:
 - **other** - an instance of either `TimePeriod` or `DatetimePeriod`
 
-### Returns:
+Returns:
 - `TimePeriod` - the difference in time between the start of this period and the start of the other period
 - `None` - if the two periods do not overlap
 
