@@ -26,6 +26,48 @@ Membership test can be done with instances of this class, the `DatetimePeriod` c
 ```
 
 
+## `is_before`
+```python
+is_before(other: Union['DatePeriod', 'DatetimePeriod', datetime, date]) -> bool
+```
+
+### Arguments:
+- **other** - an instance of either `DatePeriod`, `DatetimePeriod`, `datetime.datetime` or `datetime.date`
+
+### Returns:
+- **boolean**
+
+Test if this period exists at an earlier point in time than the provided object. This check will evaluate as True in the following scenario:
+```
+2024-01-01 This period:  2024-01-10
+|=============================|
+                     2024-01-11 |=============| 2024-01-30
+                                      ^ The other period
+```
+⚠️ It is important to note that contrary to the `TimePeriod` implementation, the check here only succeeds if the day when this period ends is before the day when the other period begins (or before the day of the provided `datetime.date` and `datetime.datetime` objects). From a technical point of view, periods that share the same end-start day are overlapping as dates do not contain specific time information.
+
+
+## `is_after`
+```python
+is_after(other: Union['DatePeriod', 'DatetimePeriod', datetime, date]) -> bool
+```
+
+### Arguments:
+- **other** - an instance of either `DatePeriod`, `DatetimePeriod`, `datetime.datetime` or `datetime.date`
+
+### Returns:
+- **boolean**
+
+Test if this period exists at a later point in time than the provided object. This check will evaluate as True in the following scenario:
+```
+2024-01-01 Other period:  2024-01-10
+|=============================|
+                     2024-01-11 |=============| 2024-01-30
+                                      ^ This period
+```
+⚠️ It is important to note that contrary to the `TimePeriod` implementation, the check here only succeeds if the day when this period starts is after the day when the other period ends (or after the day of the provided `datetime.date` and `datetime.datetime` objects). From a technical point of view, periods that share the same end-start day are overlapping as dates do not contain specific time information.
+
+
 ## `overlaps_with`
 ```python
 overlaps_with(other: Union['DatePeriod', 'DatetimePeriod']) -> bool
