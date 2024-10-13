@@ -6,7 +6,7 @@ The DatePeriod class is responsible for date periods
 ```python
 class DatePeriod(start: datetime.date, end: datetime.date)
 ```
-### Arguments:
+#### Arguments:
 - **start** - a `datetime.date` object
 - **end** - a `datetime.date` object
 
