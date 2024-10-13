@@ -26,6 +26,46 @@ Membership test can be done with instances of this class, the `DatetimePeriod` c
 ```
 
 
+## `is_before`
+```python
+is_before(other: Union['TimePeriod', time]) -> bool
+```
+
+### Arguments:
+- **other** - an instance of either `TimePeriod` or `datetime.time`
+
+### Returns:
+- **boolean**
+
+Test if this period exists at an earlier point in time than the provided object. This check will evaluate as True in the following scenario:
+```
+0800 This period: 1200
+|===================|
+               1200 |=============| 1500
+                         ^ The other period
+```
+
+
+## `is_after`
+```python
+is_after(other: Union['TimePeriod', time]) -> bool
+```
+
+### Arguments:
+- **other** - an instance of either `TimePeriod` or `datetime.time`
+
+### Returns:
+- **boolean**
+
+Test if this period exists at a later point in time than the provided object. This check will evaluate as True in the following scenario:
+```
+                1200  This period: 1500
+                 |===================|
+0800 |===========| 1200
+           ^ The other period
+```
+
+
 ## `overlaps_with`
 ```python
 overlaps_with(other: Union['TimePeriod', 'DatetimePeriod']) -> bool
