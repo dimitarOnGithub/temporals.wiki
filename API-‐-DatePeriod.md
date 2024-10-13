@@ -31,10 +31,10 @@ Membership test can be done with instances of this class, the `DatetimePeriod` c
 is_before(other: Union['DatePeriod', 'DatetimePeriod', datetime, date]) -> bool
 ```
 
-### Arguments:
+Arguments:
 - **other** - an instance of either `DatePeriod`, `DatetimePeriod`, `datetime.datetime` or `datetime.date`
 
-### Returns:
+Returns:
 - **boolean**
 
 Test if this period exists at an earlier point in time than the provided object. This check will evaluate as True in the following scenario:
@@ -52,10 +52,10 @@ Test if this period exists at an earlier point in time than the provided object.
 is_after(other: Union['DatePeriod', 'DatetimePeriod', datetime, date]) -> bool
 ```
 
-### Arguments:
+Arguments:
 - **other** - an instance of either `DatePeriod`, `DatetimePeriod`, `datetime.datetime` or `datetime.date`
 
-### Returns:
+Returns:
 - **boolean**
 
 Test if this period exists at a later point in time than the provided object. This check will evaluate as True in the following scenario:
@@ -73,10 +73,10 @@ Test if this period exists at a later point in time than the provided object. Th
 overlaps_with(other: Union['DatePeriod', 'DatetimePeriod']) -> bool
 ```
 
-### Arguments:
+Arguments:
 - **other** - an instance of either `DatePeriod` or `DatetimePeriod`
 
-### Returns:
+Returns:
 - **boolean**
 
 Test if this period overlaps with another period that has begun before this one. This check will evaluate as True in the following scenario:
@@ -94,10 +94,10 @@ The period that has begun first is considered the "main" period, even if it fini
 overlapped_by(other: Union['DatePeriod', 'DatetimePeriod']) -> bool
 ```
 
-### Arguments:
+Arguments:
 - **other** - an instance of either `DatePeriod` or `DatetimePeriod`
 
-### Returns:
+Returns:
 - **boolean**
 
 Test if this period is overlapped by the other period. This check will evaluate True in the following scenario:
@@ -115,10 +115,10 @@ Since this period has begun first, it is considered the "main" one, and all othe
 get_overlap(other: Union['DatePeriod', 'DatetimePeriod']) -> Union['DatePeriod', None]
 ```
 
-### Arguments:
+Arguments:
 - **other** - an instance of either `DatePeriod` or `DatetimePeriod`
 
-### Returns:
+Returns:
 - `DatePeriod` - if there's an overlap between the two periods
 - `None` - if the two periods do not overlap
 
@@ -137,10 +137,10 @@ As seen, the two periods overlap on the dates between 05/01/2024 and 10/01/2024,
 get_disconnect(other: Union['DatePeriod', 'DatetimePeriod']) -> Union['DatePeriod', None]
 ```
 
-### Arguments:
+Arguments:
 - **other** - an instance of either `DatePeriod` or `DatetimePeriod`
 
-### Returns:
+Returns:
 - `DatePeriod` - the difference in time between the start of this period and the start of the other period
 - `None` - if the two periods do not overlap
 
