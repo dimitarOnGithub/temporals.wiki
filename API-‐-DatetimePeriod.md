@@ -7,7 +7,7 @@ The DatetimePeriod class is the most fleshed out of all the Period classes since
 ```python
 class DatetimePeriod(start: datetime.datetime, end: datetime.datetime)
 ```
-### Arguments:
+Arguments:
 - **start** - a `datetime.datetime` object
 - **end** - a `datetime.datetime` object
 
@@ -18,10 +18,10 @@ class DatetimePeriod(start: datetime.datetime, end: datetime.datetime)
 _time_repeats(self, _t: time | TimePeriod) -> bool
 ```
 
-### Arguments:
+Arguments:
 - **_t** - an instance of either `datetime.time` or `TimePeriod`
 
-### Returns:
+Returns:
 - **boolean**
 
 Internal method that checks if the provided `time` or `TimePeriod` will repeat within the duration of this period. This method is invoked by the membership functionality (`__contains__`), `overlaps_with` and `overlapped_by` methods.
@@ -62,8 +62,8 @@ Equality can be determined between this class and any other of the Period classe
 ## `__contains__`
 Membership test can be done with instances of this class, the `DatePeriod` and `TimePeriod` classes, `datetime.datetime`, `datetime.date` and `datetime.time` objects; When membership test is done for a period, it assumes that the request is to check if the tested period exists WITHIN the temporal borders of this period, that is to say, whether the start and end time and/or date of the other period are after and before, respectively, of the same of this period.
 
-### Raises:
-- `TimeAmbiguityError` - raised if the duration of this period is longer than a day and either a `TimePeriod` is tested, or an instance of `datetime.time` that falls within the start and end of this period. Also see: <url to doc> for more information.
+Raises:
+- `TimeAmbiguityError` - raised if the duration of this period is longer than a day and either a `TimePeriod` is tested, or an instance of `datetime.time` that falls within the start and end of this period. Also see: https://github.com/dimitarOnGithub/temporals/wiki/Misc for more information.
 
 ```
        2024-01-01 08:00 Your period: 2024-03-01 08:00
@@ -74,19 +74,63 @@ Membership test can be done with instances of this class, the `DatePeriod` and `
 
 ---
 
+## `is_before`
+```python
+is_before(other: Union['DatePeriod', 'DatetimePeriod', date, datetime]) -> bool
+```
+
+Arguments:
+- **other** - an instance of either `DatePeriod`, `DatetimePeriod`, `datetime.datetime` or `datetime.date`
+
+Returns:
+- **boolean**
+
+Test if this period exists at an earlier point in time than the provided object. This check will evaluate as True in the following scenario:
+```
+2024-01-01 08:00 This period:  2024-01-01 12:00
+|===========================================|
+                           2024-01-01 12:00 |=============| 2024-01-01 17:00
+                                                   ^ The other period
+```
+⚠️ It is important to note that when the check is performed for `DatePeriod` and `datetime.date` objects, it is assumed that the end of this period is in the previous calendar day. Since dates do not contain time information, it is false to assume that a period ending on the 1st of January at 06:00 AM can be considered as being before the 1st of January. `DatetimePeriod` and `datetime.datetime` objects are checked with a `<=` operator.
+
+---
+
+## `is_after`
+```python
+is_after(other: Union['DatePeriod', 'DatetimePeriod', date, datetime]) -> bool
+```
+
+Arguments:
+- **other** - an instance of either `DatePeriod`, `DatetimePeriod`, `datetime.datetime` or `datetime.date`
+
+Returns:
+- **boolean**
+
+Test if this period exists at a later point in time than the provided object. This check will evaluate as True in the following scenario:
+```
+2024-01-01 08:00 Other period:  2024-01-01 12:00
+|===========================================|
+                           2024-01-01 12:00 |=============| 2024-01-01 17:00
+                                                   ^ This period
+```
+⚠️ It is important to note that when the check is performed for `DatePeriod` and `datetime.date` objects, it is assumed that the start of this period is in the next calendar day. Since dates do not contain time information, it is false to assume that a period starting on the 1st of January at 06:00 AM can be considered as being after the 1st of January. `DatetimePeriod` and `datetime.datetime` objects are checked with a `<=` operator.
+
+---
+
 ## `overlaps_with`
 ```python
 overlaps_with(other: Union['TimePeriod', 'DatePeriod', 'DatetimePeriod']) -> bool
 ```
 
-### Arguments:
+Arguments:
 - **other** - an instance of either `TimePeriod`, `DatePeriod` or `DatetimePeriod`
 
-### Returns:
+Returns:
 - **boolean**
 
-### Raises:
-- `TimeAmbiguityError` - if the provided period is a `TimePeriod` and it either exists twice within this period or its start or end time are ambiguous, see <url to doc>
+Raises:
+- `TimeAmbiguityError` - if the provided period is a `TimePeriod` and it either exists twice within this period or its start or end time are ambiguous, see https://github.com/dimitarOnGithub/temporals/wiki/Misc
 
 
 Test if this period overlaps with another period that has begun before this one. This check will evaluate as True in the following scenario:
@@ -105,14 +149,14 @@ The period that has begun first is considered the "main" period, even if it fini
 overlapped_by(other: Union['TimePeriod', 'DatePeriod', 'DatetimePeriod']) -> bool
 ```
 
-### Arguments:
+Arguments:
 - **other** - an instance of either `TimePeriod`, `DatePeriod` or `DatetimePeriod`
 
-### Returns:
+Returns:
 - **boolean**
 
-### Raises:
-- `TimeAmbiguityError` - if the provided period is a `TimePeriod` and it either exists twice within this period or its start or end time are ambiguous, see <url to doc>
+Raises:
+- `TimeAmbiguityError` - if the provided period is a `TimePeriod` and it either exists twice within this period or its start or end time are ambiguous, see https://github.com/dimitarOnGithub/temporals/wiki/Misc
 
 
 Test if this period is overlapped by the other period. This check will evaluate True in the following scenario:
@@ -131,15 +175,15 @@ Since this period has begun first, it is considered the "main" one, and all othe
 get_overlap(other: Union['TimePeriod', 'DatePeriod', 'DatetimePeriod']) -> Union['TimePeriod', 'DatePeriod', 'DatetimePeriod', None]
 ```
 
-### Arguments:
+Arguments:
 - **other** - an instance of either `TimePeriod`, `DatePeriod` or `DatetimePeriod`
 
-### Returns:
+Returns:
 - `TimePeriod` or `DatePeriod` or `DatetimePeriod` - if the other period is an instance of that class;
 - `None` - if there's no overlap between the periods.
 
-### Raises:
-- `TimeAmbiguityError` - if the provided period is a `TimePeriod` and it either exists twice within this period or its start or end time are ambiguous, see <url to doc>; this method invokes the overlap checks described above and they raise the error.
+Raises:
+- `TimeAmbiguityError` - if the provided period is a `TimePeriod` and it either exists twice within this period or its start or end time are ambiguous, see https://github.com/dimitarOnGithub/temporals/wiki/Misc; this method invokes the overlap checks described above and they raise the error.
 
 
 Method returns the overlapping interval between the two periods as a new period instance. Returned object will be an instance of the class that's being tested.
@@ -159,15 +203,15 @@ As seen, the two periods overlap between 1000 and 1200, therefore, you can use t
 get_disconnect(other: Union['TimePeriod', 'DatePeriod', 'DatetimePeriod']) -> Union['TimePeriod', 'DatePeriod', 'DatetimePeriod', None]
 ```
 
-### Arguments:
+Arguments:
 - **other** - an instance of either `TimePeriod`, `DatePeriod` or `DatetimePeriod`
 
-### Returns:
+Returns:
 - `TimePeriod` or `DatePeriod` or `DatetimePeriod` - if the other period is an instance of that class;
 - `None` - if there's no overlap between the periods.
 
-### Raises:
-- `TimeAmbiguityError` - if the provided period is a `TimePeriod` and it either exists twice within this period or its start or end time are ambiguous, see <url to doc>; this method invokes the overlap checks described above and they raise the error.
+Raises:
+- `TimeAmbiguityError` - if the provided period is a `TimePeriod` and it either exists twice within this period or its start or end time are ambiguous, see https://github.com/dimitarOnGithub/temporals/wiki/Misc; this method invokes the overlap checks described above and they raise the error.
 
 
 Method returns the disconnect interval from the point of view of the invoking period. This means the date disconnect from the start of this period until the start of the period to which this period is being compared to. Since the span of time is relative to each of the two periods, this method will always return different intervals. On a timeline, the two periods can be illustrated as:
