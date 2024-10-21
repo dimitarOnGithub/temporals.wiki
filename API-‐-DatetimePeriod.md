@@ -118,6 +118,35 @@ Test if this period exists at a later point in time than the provided object. Th
 
 ---
 
+## `get_interim`
+```python
+get_interim(other: Union['DatetimePeriod', datetime]) -> Union['DatetimePeriod', None]:
+```
+
+Arguments:
+- **other** - an instance of either `DatetimePeriod` or `datetime.datetime`
+
+Returns:
+- `DatetimePeriod`, if the periods exist in a non-overlapping state
+- `None`, in all other cases
+
+Method returns the `DatetimePeriod` between the start/end of the provided period, if `other` is a `DatetimePeriod`, or the `DatetimePeriod` between the point in time and the start/end of this period, depending on whether the same is occurring before the start of this period or after the end of it.
+This method is intended to be used when the provided `other` does not exist within and does not overlap (or is
+being overlapped) by this period.
+```python
+# A DatetimePeriod starting at midnight on 2024/01/01 and ending at 23:59:59 on 2024/01/05
+first = DatetimePeriod(start=datetime.datetime(2024, 1, 1, 0, 0), end=datetime.datetime(2024, 1, 5, 23, 59, 59))
+# A DatetimePeriod starting at midnight on the 2024/01/06
+second = DatetimePeriod(start=datetime.datetime(2024, 1, 6, 0, 0, 0), end=datetime.datetime(2024, 1, 6, 8, 0, 0))
+# Get the interim period
+interim = first.get_interim(second)
+print(interim)
+# Output: 2024-01-05T23:59:59/2024-01-06T00:00:00
+# As expected, the interim is just one second 
+```
+
+---
+
 ## `overlaps_with`
 ```python
 overlaps_with(other: Union['TimePeriod', 'DatePeriod', 'DatetimePeriod']) -> bool
