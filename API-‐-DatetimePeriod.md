@@ -1,7 +1,12 @@
 # DatetimePeriod API
 The DatetimePeriod class is the most fleshed out of all the Period classes since it contains both a date and a time (who would have thought, hey?).
 
----
+## Inheritance
+
+* AbstractPeriod
+    * AbstractDateTimePeriod
+        * PyDateTimePeriod
+            * DatetimePeriod
 
 ## Constructor
 ```python
