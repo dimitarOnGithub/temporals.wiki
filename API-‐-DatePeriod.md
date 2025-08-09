@@ -1,6 +1,12 @@
 # DatePeriod API
 The DatePeriod class is responsible for date periods
 
+## Inheritance
+
+* AbstractPeriod
+    * AbstractDatePeriod
+        * PyDatePeriod
+            * DatePeriod
 
 ## Constructor
 ```python
