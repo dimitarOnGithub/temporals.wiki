@@ -1,5 +1,12 @@
 # TimePeriod API
-The TimePeriod class is responsible for time periods within a 24-hour day
+The TimePeriod class is responsible for time periods within a 24-hour day. Overflowing periods should instead use the `WallClockPeriod` <TODO: add docs> or the `AbsolutePeriod` <TODO: add docs>
+
+## Inheritance
+
+* AbstractPeriod (in temporals/interfaces/base_period.py)
+    * AbstractTimePeriod (in temporals/interfaces/time_period.py)
+        * PyTimePeriod (in temporals/pydatetime/interface.py)
+            * TimePeriod (in temporals/pydatetime/periods.py)
 
 
 ## Constructor
