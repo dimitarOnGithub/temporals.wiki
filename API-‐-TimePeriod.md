@@ -3,10 +3,10 @@ The TimePeriod class is responsible for time periods within a 24-hour day. Overf
 
 ## Inheritance
 
-* AbstractPeriod (in temporals/interfaces/base_period.py)
-    * AbstractTimePeriod (in temporals/interfaces/time_period.py)
-        * PyTimePeriod (in temporals/pydatetime/interface.py)
-            * TimePeriod (in temporals/pydatetime/periods.py)
+* [AbstractPeriod](https://github.com/dimitarOnGithub/temporals/blob/main/temporals/interfaces/base_period.py#L5)
+    * [AbstractTimePeriod](https://github.com/dimitarOnGithub/temporals/blob/main/temporals/interfaces/time_period.py#L5)
+        * [PyTimePeriod](https://github.com/dimitarOnGithub/temporals/blob/main/temporals/pydatetime/interface.py#L7)
+            * [TimePeriod](https://github.com/dimitarOnGithub/temporals/blob/main/temporals/pydatetime/periods.py#L11)
 
 
 ## Constructor
