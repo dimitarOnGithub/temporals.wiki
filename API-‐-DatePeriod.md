@@ -3,10 +3,10 @@ The DatePeriod class is responsible for date periods
 
 ## Inheritance
 
-* AbstractPeriod
-    * AbstractDatePeriod
-        * PyDatePeriod
-            * DatePeriod
+* [AbstractPeriod](https://github.com/dimitarOnGithub/temporals/blob/main/temporals/interfaces/base_period.py#L5)
+    * [AbstractDatePeriod](https://github.com/dimitarOnGithub/temporals/blob/main/temporals/interfaces/date_period.py#L6)
+        * [PyDatePeriod](https://github.com/dimitarOnGithub/temporals/blob/main/temporals/pydatetime/interface.py#L52)
+            * [DatePeriod](https://github.com/dimitarOnGithub/temporals/blob/main/temporals/pydatetime/periods.py#L418)
 
 ## Constructor
 ```python
