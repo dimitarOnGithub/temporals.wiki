@@ -3,10 +3,10 @@ The DatetimePeriod class is the most fleshed out of all the Period classes since
 
 ## Inheritance
 
-* AbstractPeriod
-    * AbstractDateTimePeriod
-        * PyDateTimePeriod
-            * DatetimePeriod
+* [AbstractPeriod](https://github.com/dimitarOnGithub/temporals/blob/main/temporals/interfaces/base_period.py#L5)
+    * [AbstractDateTimePeriod](https://github.com/dimitarOnGithub/temporals/blob/main/temporals/interfaces/datetime_period.py#L5)
+        * [PyDateTimePeriod](https://github.com/dimitarOnGithub/temporals/blob/main/temporals/pydatetime/interface.py#L101)
+            * [DatetimePeriod](https://github.com/dimitarOnGithub/temporals/blob/main/temporals/pydatetime/periods.py#L837)
 
 ## Constructor
 ```python
