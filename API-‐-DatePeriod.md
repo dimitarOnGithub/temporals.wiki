@@ -237,18 +237,3 @@ dt_period = time_period.to_absolute(date_period, tz)
 print(dt_period)
 # Output: 2024-01-01T08:00:00/2024-01-05T12:00:00
 ```
-
-
-## `as_datetime`
-```python
-as_datetime() -> 'DatetimePeriod'
-```
-
-Returns this `DatePeriod` as an instance of `DatetimePeriod` with the start and end hours set to midnight.
-```python
-# A DatePeriod starting on 2024/01/01 and ending on 2024/01/05
-date_period = DatePeriod(start=datetime.date(2024, 1, 1), end=datetime.date(2024, 1, 5))
-dt_period = date_period.as_datetime()
-print(dt_period)
-# Output: 2024-01-01T00:00:00/2024-01-05T23:59:59
-```
