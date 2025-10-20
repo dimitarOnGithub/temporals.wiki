@@ -25,9 +25,7 @@ pip install temporals
 # Documentation
 
 ### [Quickstart & Examples](https://github.com/dimitarOnGithub/temporals/wiki/Quickstart-&-Examples)
-### Interfaces
-#### General (link)
-#### Python's `datetime` (link)
+### [Interfaces](https://github.com/dimitarOnGithub/temporals/wiki/Interfaces-%E2%80%90-Home)
 ### API
 #### [Time Period](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-TimePeriod)
 #### [Date Period](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-DatePeriod)
