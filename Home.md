@@ -18,6 +18,7 @@ pip install temporals
 ### API
 #### [TimePeriod](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-TimePeriod)
 #### [Date Period](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-DatePeriod)
-#### [DatetimePeriod](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-DatetimePeriod)
+#### [Wall clock Period](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-WallClockPeriod)
+#### [Absolute Period](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-AbsolutePeriod)
 #### [Duration](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-Duration)
 ### [Misc](https://github.com/dimitarOnGithub/temporals/wiki/Misc)
