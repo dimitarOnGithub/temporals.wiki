@@ -4,13 +4,21 @@
 
 The `TimePeriod` class is specific to the `datetime.time` objects.
 
-⚠️ This period works only for time within a 24h day that does not overflow into the next day, for such scenarios, see the Datetime periods below.
+⚠️ This period works only for time within a 24h day that does not overflow into the next day, for such scenarios, see the two datetime  periods (wall clock and absolute) below.
 
 ```python
 from datetime import time
 from temporals.pydatetime import TimePeriod
 
 workday = TimePeriod(start=time(8, 0), end=time(18, 0))
+
+# Display as a time interval
+str(workday)
+# Output is '08:00:00/18:00:00'
+
+# Get a total length of the duration of that period
+workday.duration.isoformat()
+# Output is 'PT10H'
 ```
 
 ## DatePeriod
@@ -22,27 +30,26 @@ from datetime import date
 from temporals.pydatetime import DatePeriod
 
 time_off = DatePeriod(start=date(2024, 8, 1), end=date(2024, 8, 14))
-```
 
-## DatetimePeriod
+# Since all periods have a `duration` property, we can view the very same information for this period as for the TimePeriod above
+str(time_off)
+# '2024-08-01/2024-08-14'
 
-The `DatetimePeriod`, as you probably guessed, is created out of `datetime.datetime` objects; it's important to note that this period serves as a parent to the `WallClockPeriod` and `AbsolutePeriod`, both of which inherit from it and are used to differentiate between wall clock and absolute periods.
+# If you prefer, you can pass `fold=False` to the .isoformat() method of the `duration` property to get a full representation
+# of the period's duration
+# with fold
+time_off.duration.isoformat()
+# 'P13D'
 
-You can still manually define a period using this class by updating the `account_dst` boolean flag (`False` for wall clock periods, `True` for absolute periods), however you'll be losing on the clarity what sort of a period you're working with 
-
-```python
-from datetime import datetime
-from temporals.pydatetime import DatetimePeriod
-
-takeoff = datetime(2024, 8, 2, 22, 11, 34)  # 22:11:34, 2nd of Aug 2024
-landing = datetime(2024, 8, 3, 4, 55, 3)  # 04:55:03, 3rd of Aug 2024
-
-flight = DatetimePeriod(start=takeoff, end=landing)
+# without fold
+time_off.duration.isoformat(fold=False)
+# 'P0Y0M13DT0H0M0S'
 ```
 
 ## WallClockPeriod
 
-A wall clock period is one based on how we perceive time as per the actual clock - shifts in time back and forth (Daylight Savings) will not affect the generated duration of the period, for example:
+The `WallClockPeriod`, as you probably guessed, is created out of `datetime.datetime` objects. It represent an interval of time as tracked by as clock on the wall, this means that it is affected by time shifts (daylight savings) but does not account for their total duration (shifting the time back or forth will not respectively decrease or increase the period's duration.
+
 ```python
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -74,14 +81,14 @@ print(period.duration)
 
 ## Duration
 
-Upon creation, each period creates a `Duration` object that is accessible via the `duration` attribute.
+Upon creation, each period creates a `Duration` object that is accessible via the `duration` attribute. Since instances of this class are created by the different periods mentioned above, the class itself does not calculation, or input verification, whatsoever on its length and provided values. There's currently no additional constructors that allow you to create an instance of this class from a specific value (number of seconds, minutes, hours or days, etc.).
 
 You can either create a Period and then access its `duration` attribute:
 ```python
 from datetime import date
 from temporals import DatePeriod
 
-italy_visit = DatePeriod(start=date(2024, 8, 3), end=date(2024, 8, 10))
+italy_visit = DatePeriod(total_seconds=604800, years=0, months=0, days=7, hours=0, minutes=0, seconds=0)
 print(italy_visit.duration)
 # P0Y0M7DT0H0M0S
 
