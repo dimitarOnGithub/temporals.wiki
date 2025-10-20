@@ -1,4 +1,8 @@
 # AbsolutePeriod API
+## Import path
+`from temporals.pydatetime import AbsolutePeriod`
+
+---
 The AbsolutePeriod class serves the purpose of representing a date and time as it'd be seen on the calendar and clock. This period does account for shifts in time as part of its `Duration` instance, thus a period defined for when the time shifts back or forward will have an extra duration of -1 or +1 hours (more or less) which accounts for the actual real world time that has passed.
 
 # Inheritance
