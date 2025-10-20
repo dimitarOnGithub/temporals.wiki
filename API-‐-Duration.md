@@ -1,31 +1,25 @@
 # Duration API
-The Duration class is always initialized upon the creation of a Period object. Additionally, you can create instances of this class by providing a start and end time via the constructor keywords.
+The Duration class is always initialized upon the creation of a Period object. Additionally, you can create instances of this class by providing the specific values via the constructor keywords.
 
-It's important to note that the `Duration` class only provides precision down to the second, milli and macro seconds are discarded.
+:warning: Please note that the constructor performs **no** validation of the input values, they are set as-is. There are plans to offer different constructors down the line which will allow you to create instances of the this class based on a value (number of hours, days, etc.), however currently that does not exist.
+
+It's also important to note that the `Duration` class only provides precision down to the second, milli and macro seconds are discarded.
 
 ---
 
 ## Constructor
 ```python
-class Duration(*, period: Period = None, start: time | date | datetime = None, end: time | date | datetime = None)
+class Duration(total_seconds: int, years: int, months: int, days: int, hours: int, minutes: int, seconds: int)
 ```
 ### Arguments:
-⚠️ All non-keyword arguments are ignored.
 
-- **period** - an instance of one of the periods provided by this library. If a period is provided to the constructor, the `start` and `end` parameters will be ignored, even if provided
-- **start** - a `time`, `date` or `datetime` object from the `datetime` library
-- **end** - a `time`, `date` or `datetime` object from the `datetime` library
-
-### Raises:
-
-- `ValueError` - if the provided parameters are not a Period or an instance of the objects outlined above.
-
-
-Upon creation, the constructor will create a `datetime.timedelta` object by subtracting the start time/date/datetime (provided directly or of the period) from the end time/date/datetime (provided directly or of the period).
-
-Afterwards, based on the total seconds of that timedelta object, the constructor will calculate the duration of the period with the biggest designator being a year and the smallest being a second.
-
----
+- **total_seconds** - total number of seconds in the duration, this value is a the final sum of adding up all the seconds, minutes, hours, days, months and years
+- **years** - total number of years (where a year is 365 days)
+- **months** - total number of months (this is an arbitrary number, the datetime periods make up a month by calculating the number of days + leap days that might exist, thus a month may be 28 days or it may be 31 days, value is absolute only in the context of a period)
+- **days** - total number of days (this is an arbitrary number, the datetime periods make up the number of days by calculating the number of days + leap days that might exist and then reducing the number of days to fill up a month, value is absolute only in the context of a period)
+- **hours** - total number of hours where 24h make a day
+- **minutes** - total number of minutes where 60m make an hour
+- **seconds** - total number of seconds where 60s make a minute
 
 ## `isoformat`
 ```python
