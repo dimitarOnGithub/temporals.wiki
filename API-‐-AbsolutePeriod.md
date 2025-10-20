@@ -16,6 +16,10 @@ Arguments:
 - **start** - a `datetime.datetime` object
 - **end** - a `datetime.datetime` object
 
+## Raises
+
+`NonexistentTimeError` - see [NonexistentTimeError](https://github.com/dimitarOnGithub/temporals/wiki/Errors#nonexistenttimeerror)
+
 ---
 
 # Properties
