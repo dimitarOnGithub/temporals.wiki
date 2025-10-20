@@ -1,5 +1,10 @@
 # `TimeAmbiguityError`
 
+## Import path
+`from temporals.exceptions import TimeAmbiguityError`
+
+---
+
 Basically all of the methods in the `DatetimePeriod` class raise a `TimeAmbiguityError` under certain circumstances. If you're seeing that, it means that you have attempted to use a `time` or a `TimePeriod` in one way or another with the `DatetimePeriod` class.
 
 `TimeAmbiguityError` occurs in a few different scenarios:
@@ -73,6 +78,10 @@ And finally, here's another example of the same:
 ```
 
 # `NonexistentTimeError`
+## Import path
+`from temporals.exceptions import NonexistentTimeError`
+
+---
 
 A `NonexistentTimeError` is raised when the `datetime.datetime` object provided as a start or an end to either of the datetime periods (`WallClockPeriod` and `AbsolutePeriod`) does not actually exist. Such a situation occurs when the clock is shifted forward, for example from 2 AM to 3 AM; in this case, all the possible time combinations between 02:00:00 and 02:59:59 do not actually exist since a second after 01:59:59, the actual time becomes 03:00:00.
 
