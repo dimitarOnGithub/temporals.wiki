@@ -3,7 +3,7 @@
 from temporals.interfaces.time_period import AbstractTimePeriod
 ```
 
-The `AbstractTimePeriod` inherits the [`AbstractPeriod`](https://github.com/dimitarOnGithub/temporals/wiki/Interface-%E2%80%90-AbstractPeriod) interface. This interface defines a period of time within a 24-hour day that does not overflow into the next day. Implementing periods must also implement the `to_wallclock` and `to_absolute` methods which allows an instance of the AbstractTimePeriod class to be combined with an instance of the AbstractDatePeriod to create either an instance of an AbstractWallClockPeriod or an AbstractAbsolutePeriod.
+The `AbstractTimePeriod` inherits the [`AbstractPeriod`](https://github.com/dimitarOnGithub/temporals/wiki/Interface-%E2%80%90-AbstractPeriod) interface. This interface defines a period of time within a 24-hour day that does not overflow into the next day. Implementing periods must also implement the `to_wallclock` and `to_absolute` methods which allows an instance of the AbstractTimePeriod class to be combined with an instance of the AbstractDatePeriod to create either an instance of an [AbstractWallClockPeriod or an AbstractAbsolutePeriod](https://github.com/dimitarOnGithub/temporals/wiki/Interface-%E2%80%90-Absolute-&-WallClock).
 
 # Properties inherited from `AbstractPeriod`
 
