@@ -1,16 +1,16 @@
-# DatetimePeriod API
-The DatetimePeriod class is the most fleshed out of all the Period classes since it contains both a date and a time (who would have thought, hey?).
+# AbsolutePeriod API
+The AbsolutePeriod class serves the purpose of representing a date and time as it'd be seen on the calendar and clock. This period does account for shifts in time as part of its `Duration` instance, thus a period defined for when the time shifts back or forward will have an extra duration of -1 or +1 hours (more or less) which accounts for the actual real world time that has passed.
 
-## Inheritance
+# Inheritance
 
 * [AbstractPeriod](https://github.com/dimitarOnGithub/temporals/blob/main/temporals/interfaces/base_period.py#L5)
-    * [AbstractDateTimePeriod](https://github.com/dimitarOnGithub/temporals/blob/main/temporals/interfaces/datetime_period.py#L5)
-        * [PyDateTimePeriod](https://github.com/dimitarOnGithub/temporals/blob/main/temporals/pydatetime/interface.py#L101)
-            * [DatetimePeriod](https://github.com/dimitarOnGithub/temporals/blob/main/temporals/pydatetime/periods.py#L837)
+    * [AbstractAbsolutePeriod](https://github.com/dimitarOnGithub/temporals/blob/main/temporals/pydatetime/interface.py#L154)
+        * [AbsolutePeriod](https://github.com/dimitarOnGithub/temporals/blob/main/temporals/pydatetime/periods.py#L1451)
 
-## Constructor
+
+# Constructor
 ```python
-class DatetimePeriod(start: datetime.datetime, end: datetime.datetime)
+class AbsolutePeriod(start: datetime.datetime, end: datetime.datetime)
 ```
 Arguments:
 - **start** - a `datetime.datetime` object
@@ -18,9 +18,17 @@ Arguments:
 
 ---
 
+# Properties
+
+- `start` - returns the `datetime.datetime` object which was provided to the constructor
+- `end` - returns the `datetime.datetime` object which was provided to the constructor
+- `duration` - returns the [`Duration`](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-Duration) instance which was generated for the period
+
+# Methods
+
 ## `_time_repeats`
 ```python
-_time_repeats(self, _t: time | TimePeriod) -> bool
+_time_repeats(_t: time | TimePeriod) -> bool
 ```
 
 Arguments:
@@ -81,11 +89,11 @@ Raises:
 
 ## `is_before`
 ```python
-is_before(other: Union['DatePeriod', 'DatetimePeriod', date, datetime]) -> bool
+is_before(other: other: 'DatePeriod' | 'AbsolutePeriod' | date | datetime) -> bool
 ```
 
 Arguments:
-- **other** - an instance of either `DatePeriod`, `DatetimePeriod`, `datetime.datetime` or `datetime.date`
+- **other** - an instance of either `DatePeriod`, `AbsolutePeriod`, `datetime.datetime` or `datetime.date`
 
 Returns:
 - **boolean**
@@ -97,17 +105,17 @@ Test if this period exists at an earlier point in time than the provided object.
                            2024-01-01 12:00 |=============| 2024-01-01 17:00
                                                    ^ The other period
 ```
-⚠️ It is important to note that when the check is performed for `DatePeriod` and `datetime.date` objects, it is assumed that the end of this period is in the previous calendar day. Since dates do not contain time information, it is false to assume that a period ending on the 1st of January at 06:00 AM can be considered as being before the 1st of January. `DatetimePeriod` and `datetime.datetime` objects are checked with a `<=` operator.
+⚠️ It is important to note that when the check is performed for `DatePeriod` and `datetime.date` objects, it is assumed that the end of this period is in the previous calendar day. Since dates do not contain time information, it is false to assume that a period ending on the 1st of January at 06:00 AM can be considered as being before the 1st of January. `AbsolutePeriod` and `datetime.datetime` objects are checked with a `<=` operator.
 
 ---
 
 ## `is_after`
 ```python
-is_after(other: Union['DatePeriod', 'DatetimePeriod', date, datetime]) -> bool
+is_after(other: 'DatePeriod' | 'AbsolutePeriod' | date | datetime) -> bool
 ```
 
 Arguments:
-- **other** - an instance of either `DatePeriod`, `DatetimePeriod`, `datetime.datetime` or `datetime.date`
+- **other** - an instance of either `DatePeriod`, `AbsolutePeriod`, `datetime.datetime` or `datetime.date`
 
 Returns:
 - **boolean**
@@ -119,30 +127,30 @@ Test if this period exists at a later point in time than the provided object. Th
                            2024-01-01 12:00 |=============| 2024-01-01 17:00
                                                    ^ This period
 ```
-⚠️ It is important to note that when the check is performed for `DatePeriod` and `datetime.date` objects, it is assumed that the start of this period is in the next calendar day. Since dates do not contain time information, it is false to assume that a period starting on the 1st of January at 06:00 AM can be considered as being after the 1st of January. `DatetimePeriod` and `datetime.datetime` objects are checked with a `<=` operator.
+⚠️ It is important to note that when the check is performed for `DatePeriod` and `datetime.date` objects, it is assumed that the start of this period is in the next calendar day. Since dates do not contain time information, it is false to assume that a period starting on the 1st of January at 06:00 AM can be considered as being after the 1st of January. `AbsolutePeriod` and `datetime.datetime` objects are checked with a `<=` operator.
 
 ---
 
 ## `get_interim`
 ```python
-get_interim(other: Union['DatetimePeriod', datetime]) -> Union['DatetimePeriod', None]:
+get_interim(other: 'AbsolutePeriod' | datetime) -> 'AbsolutePeriod' | None:
 ```
 
 Arguments:
-- **other** - an instance of either `DatetimePeriod` or `datetime.datetime`
+- **other** - an instance of either `AbsolutePeriod` or `datetime.datetime`
 
 Returns:
-- `DatetimePeriod`, if the periods exist in a non-overlapping state
+- `AbsolutePeriod`, if the periods exist in a non-overlapping state
 - `None`, in all other cases
 
-Method returns the `DatetimePeriod` between the start/end of the provided period, if `other` is a `DatetimePeriod`, or the `DatetimePeriod` between the point in time and the start/end of this period, depending on whether the same is occurring before the start of this period or after the end of it.
+Method returns the `AbsolutePeriod` between the start/end of the provided period, if `other` is a `AbsolutePeriod`, or the `AbsolutePeriod` between the point in time and the start/end of this period, depending on whether the same is occurring before the start of this period or after the end of it.
 This method is intended to be used when the provided `other` does not exist within and does not overlap (or is
 being overlapped) by this period.
 ```python
-# A DatetimePeriod starting at midnight on 2024/01/01 and ending at 23:59:59 on 2024/01/05
-first = DatetimePeriod(start=datetime.datetime(2024, 1, 1, 0, 0), end=datetime.datetime(2024, 1, 5, 23, 59, 59))
-# A DatetimePeriod starting at midnight on the 2024/01/06
-second = DatetimePeriod(start=datetime.datetime(2024, 1, 6, 0, 0, 0), end=datetime.datetime(2024, 1, 6, 8, 0, 0))
+# A AbsolutePeriod starting at midnight on 2024/01/01 and ending at 23:59:59 on 2024/01/05
+first = AbsolutePeriod(start=datetime.datetime(2024, 1, 1, 0, 0), end=datetime.datetime(2024, 1, 5, 23, 59, 59))
+# A AbsolutePeriod starting at midnight on the 2024/01/06
+second = AbsolutePeriod(start=datetime.datetime(2024, 1, 6, 0, 0, 0), end=datetime.datetime(2024, 1, 6, 8, 0, 0))
 # Get the interim period
 interim = first.get_interim(second)
 print(interim)
@@ -154,11 +162,11 @@ print(interim)
 
 ## `overlaps_with`
 ```python
-overlaps_with(other: Union['TimePeriod', 'DatePeriod', 'DatetimePeriod']) -> bool
+overlaps_with(other: 'TimePeriod' | 'DatePeriod' | 'AbsolutePeriod') -> bool
 ```
 
 Arguments:
-- **other** - an instance of either `TimePeriod`, `DatePeriod` or `DatetimePeriod`
+- **other** - an instance of either `TimePeriod`, `DatePeriod` or `AbsolutePeriod`
 
 Returns:
 - **boolean**
@@ -180,11 +188,11 @@ The period that has begun first is considered the "main" period, even if it fini
 
 ## `overlapped_by`
 ```python
-overlapped_by(other: Union['TimePeriod', 'DatePeriod', 'DatetimePeriod']) -> bool
+overlapped_by(other: 'TimePeriod' | 'DatePeriod' | 'AbsolutePeriod') -> bool
 ```
 
 Arguments:
-- **other** - an instance of either `TimePeriod`, `DatePeriod` or `DatetimePeriod`
+- **other** - an instance of either `TimePeriod`, `DatePeriod` or `AbsolutePeriod`
 
 Returns:
 - **boolean**
@@ -206,14 +214,14 @@ Since this period has begun first, it is considered the "main" one, and all othe
 
 ## `get_overlap`
 ```python
-get_overlap(other: Union['TimePeriod', 'DatePeriod', 'DatetimePeriod']) -> Union['TimePeriod', 'DatePeriod', 'DatetimePeriod', None]
+get_overlap(other: 'TimePeriod' | 'DatePeriod' | 'AbsolutePeriod') -> 'TimePeriod' | 'DatePeriod' | 'AbsolutePeriod' | None
 ```
 
 Arguments:
-- **other** - an instance of either `TimePeriod`, `DatePeriod` or `DatetimePeriod`
+- **other** - an instance of either `TimePeriod`, `DatePeriod` or `AbsolutePeriod`
 
 Returns:
-- `TimePeriod` or `DatePeriod` or `DatetimePeriod` - if the other period is an instance of that class;
+- `TimePeriod` or `DatePeriod` or `AbsolutePeriod` - if the other period is an instance of that class;
 - `None` - if there's no overlap between the periods.
 
 Raises:
@@ -234,14 +242,14 @@ As seen, the two periods overlap between 1000 and 1200, therefore, you can use t
 
 ## `get_disconnect`
 ```python
-get_disconnect(other: Union['TimePeriod', 'DatePeriod', 'DatetimePeriod']) -> Union['TimePeriod', 'DatePeriod', 'DatetimePeriod', None]
+get_disconnect(other: 'TimePeriod' | 'DatePeriod' | 'AbsolutePeriod') -> 'TimePeriod' | 'DatePeriod' | 'AbsolutePeriod' | None
 ```
 
 Arguments:
-- **other** - an instance of either `TimePeriod`, `DatePeriod` or `DatetimePeriod`
+- **other** - an instance of either `TimePeriod`, `DatePeriod` or `AbsolutePeriod`
 
 Returns:
-- `TimePeriod` or `DatePeriod` or `DatetimePeriod` - if the other period is an instance of that class;
+- `TimePeriod` or `DatePeriod` or `AbsolutePeriod` - if the other period is an instance of that class;
 - `None` - if there's no overlap between the periods.
 
 Raises:
