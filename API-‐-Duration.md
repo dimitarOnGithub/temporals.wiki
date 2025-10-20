@@ -1,4 +1,8 @@
 # Duration API
+## Import path
+`from temporals.duration import Duration`
+
+---
 The Duration class is always initialized upon the creation of a Period object. Additionally, you can create instances of this class by providing the specific values via the constructor keywords.
 
 :warning: Please note that the constructor performs **no** validation of the input values, they are set as-is. There are plans to offer different constructors down the line which will allow you to create instances of the this class based on a value (number of hours, days, etc.), however currently that does not exist.
