@@ -1,4 +1,8 @@
 # TimePeriod API
+## Import path
+`from temporals.pydatetime import TimePeriod`
+
+---
 The TimePeriod class is responsible for time periods within a 24-hour day. Overflowing periods should instead use the [`WallClockPeriod`](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-WallClockPeriod) or the [`AbsolutePeriod`](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-AbsolutePeriod)
 
 ## Inheritance
