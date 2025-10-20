@@ -1,4 +1,8 @@
 # DatePeriod API
+## Import path
+`from temporals.pydatetime import DatePeriod`
+
+---
 The DatePeriod class is responsible for date periods
 
 ## Inheritance
