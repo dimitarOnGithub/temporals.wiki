@@ -18,6 +18,10 @@ Arguments:
 
 ---
 
+## Raises
+
+`NonexistentTimeError` - see [NonexistentTimeError](https://github.com/dimitarOnGithub/temporals/wiki/Errors#nonexistenttimeerror)
+
 # Properties
 
 - `start` - returns the `datetime.datetime` object which was provided to the constructor
