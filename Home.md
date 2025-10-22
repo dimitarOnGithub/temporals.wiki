@@ -32,4 +32,4 @@ pip install temporals
 #### [Wall Clock Period](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-WallClockPeriod)
 #### [Absolute Period](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-AbsolutePeriod)
 #### [Duration](https://github.com/dimitarOnGithub/temporals/wiki/API-%E2%80%90-Duration)
-### [Misc](https://github.com/dimitarOnGithub/temporals/wiki/Misc)
+### [Errors](https://github.com/dimitarOnGithub/temporals/wiki/Errors)
